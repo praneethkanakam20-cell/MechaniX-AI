@@ -1,0 +1,384 @@
+/* ==================================================
+   AUTODIAG — DIAGNOSE PAGE STYLES
+   ================================================== */
+
+.diagnose-page-container {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 72px);
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+
+.diagnose-canvas-hero {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Top Floating Console */
+.diagnose-input-console {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: min(840px, calc(100% - 48px));
+  padding: 20px 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  box-shadow: var(--shadow-strong);
+}
+
+.console-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.console-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.console-icon {
+  color: var(--accent-red);
+}
+
+.console-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+}
+
+.console-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.input-wrap {
+  position: relative;
+  flex: 1;
+}
+
+.diagnose-text-input {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-medium);
+  border-radius: 2px;
+  font-size: 13px;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.diagnose-text-input:focus {
+  border-color: var(--accent-red);
+}
+
+.input-clear-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-tertiary);
+  font-size: 11px;
+}
+
+.run-diag-btn {
+  white-space: nowrap;
+}
+
+/* Sample Presets */
+.sample-prompts-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.sample-label {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.sample-chips-list {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.sample-prompt-chip {
+  padding: 5px 10px;
+  font-size: 11px;
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  border-radius: 2px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.sample-prompt-chip:hover {
+  border-color: var(--accent-red);
+  color: var(--text-primary);
+  background: var(--accent-red-subtle);
+}
+
+/* Right Result Overlay */
+.diagnose-result-overlay {
+  position: absolute;
+  top: 140px;
+  right: 32px;
+  bottom: 32px;
+  width: 440px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+}
+
+.diagnosis-panel-card {
+  height: 100%;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: fadeInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.diag-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 12px;
+}
+
+.diag-status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.pulse-dot.critical {
+  background: var(--accent-red);
+  box-shadow: 0 0 10px var(--accent-red);
+  animation: pulseCritical 1.5s infinite;
+}
+
+.pulse-dot.warning {
+  background: #eab308;
+  box-shadow: 0 0 8px #eab308;
+}
+
+@keyframes pulseCritical {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.3); }
+}
+
+.diag-header-title {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+}
+
+.diag-header-badges {
+  display: flex;
+  gap: 6px;
+}
+
+.diag-primary-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.diag-sub-label {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.12em;
+  color: var(--text-tertiary);
+  margin-bottom: 4px;
+}
+
+.diag-system-label {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--accent-red);
+  letter-spacing: 0.14em;
+}
+
+.diag-system-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.08em;
+}
+
+.diag-component-highlight {
+  padding: 12px 14px;
+  background: var(--bg-tertiary);
+  border-left: 3px solid var(--accent-red);
+  border-radius: 2px;
+}
+
+.diag-comp-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.06em;
+}
+
+.diag-dtc-tag {
+  font-size: 11px;
+  color: var(--accent-red);
+  margin-top: 4px;
+}
+
+.diag-explanation-text {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.diag-telemetry-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.telemetry-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  background: var(--bg-tertiary);
+  border-radius: 2px;
+}
+
+.telemetry-key {
+  font-size: 9px;
+  font-family: var(--font-mono);
+  color: var(--text-tertiary);
+}
+
+.telemetry-value {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.diag-recs-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.diag-rec-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.rec-icon {
+  color: var(--accent-red);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.diag-footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 16px;
+  margin-top: auto;
+}
+
+.reset-diag-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-medium);
+  border-radius: 2px;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+}
+
+.reset-diag-btn:hover {
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+}
+
+.diag-timestamp {
+  font-size: 10px;
+  color: var(--text-tertiary);
+}
+
+/* Bottom Bar */
+.diagnose-bottom-bar {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+}
+
+.live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  margin-right: 6px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .diagnose-result-overlay {
+    top: auto;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    height: 50vh;
+  }
+}

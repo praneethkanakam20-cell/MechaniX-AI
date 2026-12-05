@@ -1,0 +1,285 @@
+/* ==================================================
+   AUTODIAG — VEHICLE PAGE STYLES
+   ================================================== */
+
+.vehicle-page-container {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 72px);
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+
+.vehicle-canvas-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Top Left Specs HUD */
+.vehicle-specs-hud {
+  position: absolute;
+  top: 24px;
+  left: 28px;
+  z-index: 10;
+  padding: 16px 20px;
+  width: 320px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+}
+
+.hud-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.hud-title {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+}
+
+.hud-spec-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+}
+
+.hud-spec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 12px;
+}
+
+.hud-spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.spec-label {
+  font-size: 9px;
+  font-family: var(--font-mono);
+  color: var(--text-tertiary);
+  letter-spacing: 0.1em;
+}
+
+.spec-val {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* Primary Floating Controls Bar (NORMAL / EXPLODE) */
+.vehicle-controls-bar {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  box-shadow: var(--shadow-strong);
+}
+
+.state-toggle-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-tertiary);
+  padding: 4px;
+  border-radius: 2px;
+}
+
+.state-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+  border-radius: 2px;
+  transition: all var(--transition-fast);
+}
+
+.state-toggle-btn.active {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.state-bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+  transition: background var(--transition-fast);
+}
+
+.state-toggle-btn.active .state-bullet {
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.state-toggle-btn.active .state-bullet.danger {
+  background: var(--accent-red);
+  box-shadow: 0 0 8px var(--accent-red);
+}
+
+.control-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--border-subtle);
+}
+
+.reset-cam-btn {
+  padding: 8px 14px;
+  font-size: 11px;
+}
+
+.quick-diag-link {
+  padding: 8px 16px;
+  font-size: 12px;
+}
+
+/* Part Inspection Overlay */
+.vehicle-part-inspect-overlay {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  z-index: 10;
+  width: 320px;
+  padding: 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  animation: fadeInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.inspect-overlay-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.overlay-close-btn {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  padding: 4px;
+}
+.overlay-close-btn:hover {
+  color: var(--text-primary);
+}
+
+.inspect-part-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.inspect-part-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.inspect-quick-telemetry {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 12px;
+  margin-bottom: 16px;
+}
+
+.quick-spec-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.quick-spec-label {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--text-tertiary);
+}
+
+.quick-spec-val {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.deep-telemetry-btn {
+  width: 100%;
+  font-size: 11px;
+}
+
+/* Orbit hint */
+.vehicle-orbit-hint {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.1em;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .vehicle-specs-hud {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+  .vehicle-controls-bar {
+    bottom: 24px;
+    width: calc(100% - 24px);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .vehicle-part-inspect-overlay {
+    top: auto;
+    bottom: 90px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+}
