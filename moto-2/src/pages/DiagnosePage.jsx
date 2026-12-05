@@ -58,7 +58,7 @@ export default function DiagnosePage() {
 
     try {
       // Send problem to Node.js backend
-      const response = await fetch("https://autodiag-backend-xvkz.onrender.com", {
+      const response = await fetch("https://autodiag-backend-xvkz.onrender.com/api/diagnose", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
